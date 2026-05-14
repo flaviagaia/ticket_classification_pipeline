@@ -4,32 +4,7 @@
 
 `ticket_classification_pipeline` é um projeto de Machine Learning clássico que mostra, do zero, a estruturação de um pipeline de classificação de tickets. A proposta é simular um fluxo real de NLP operacional: geração da base, versionamento do dado bruto, split estratificado, vetorização textual, comparação entre modelos, seleção do melhor candidato e persistência de artefatos.
 
-### Storytelling técnico: o que significa construir pipelines de Machine Learning do zero
 
-Construir um pipeline de Machine Learning do zero não é apenas treinar um modelo. Na prática, significa organizar uma cadeia reproduzível de decisões técnicas que começa no dado bruto e termina em um artefato utilizável por outro sistema. Um pipeline bem estruturado precisa responder, de forma explícita, a perguntas como:
-
-- de onde os dados vêm;
-- como eles são materializados e versionados;
-- como o split entre treino e teste é definido;
-- quais transformações são aplicadas antes do modelo;
-- como diferentes candidatos são comparados;
-- qual métrica governa a seleção final;
-- quais artefatos precisam ser persistidos para reuso e auditoria.
-
-Em outras palavras, um pipeline de ML é a camada que transforma experimentação em processo. Ele reduz ambiguidade, permite repetibilidade, facilita troubleshooting e cria uma base clara para evolução futura, seja para batch scoring, serving online, monitoramento ou reentreinamento.
-
-### Storytelling técnico: o que é um pipeline de classificação de tickets
-
-Em operações de suporte, service desk e atendimento, um dos primeiros problemas de ML costuma ser o roteamento automático de chamados. Antes de pensar em agentes ou LLMs, existe um ganho enorme em resolver bem a etapa clássica: transformar texto curto em categorias operacionais confiáveis.
-
-Este projeto foi desenhado para mostrar exatamente isso. Em vez de pular direto para uma interface ou um chatbot, ele explicita o pipeline base de ML supervisionado:
-
-- ingestão do dado bruto;
-- estruturação e validação do dataset;
-- split reprodutível;
-- vetorização com `TF-IDF`;
-- benchmark entre modelos lineares e probabilísticos;
-- persistência do melhor modelo e do relatório final.
 
 ### Objetivo técnico
 
@@ -58,13 +33,13 @@ Nesse projeto, a transformação é feita dentro do próprio `Pipeline` do `scik
 
 ### Topologia do projeto
 
-- [src/data_factory.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ticket_classification_pipeline/src/data_factory.py)
+- [src/data_factory.py](src/data_factory.py)
   gera o dataset de tickets e o persiste em `data/raw/tickets.csv`; a escrita do CSV é atômica para evitar leituras parciais;
-- [src/pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ticket_classification_pipeline/src/pipeline.py)
+- [src/pipeline.py](src/pipeline.py)
   executa split, treino, benchmark, seleção do melhor modelo e materialização dos artefatos;
-- [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ticket_classification_pipeline/main.py)
+- [main.py](main.py)
   runner consolidado;
-- [tests/test_pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ticket_classification_pipeline/tests/test_pipeline.py)
+- [tests/test_pipeline.py](tests/test_pipeline.py)
   valida o contrato e a qualidade mínima do pipeline.
 
 ### Pipeline
